@@ -313,7 +313,7 @@ def main(args):
         if 'target_capture_kit' in tumour_analysis['experiment']:
             payload['experiment']['target_capture_kit']=tumour_analysis['experiment']
     else:
-        if 'primary_target_regions' in normal_analysis[['experiment']:
+        if 'primary_target_regions' in normal_analysis['experiment']:
             payload['experiment']['primary_target_regions']=normal_analysis['experiment']
         if 'capture_target_regions' in tumour_analysis['experiment']:
             payload['experiment']['capture_target_regions']=normal_analysis['experiment']
