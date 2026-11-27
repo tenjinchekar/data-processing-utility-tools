@@ -306,19 +306,12 @@ def main(args):
 
     #Add for WXS 2026/11/25                                                                                                                                                                                                                                           
     if somatic_or_germline == 'Somatic':
-        if 'primary_target_regions' in tumour_analysis['experiment']:
-            payload['experiment']['primary_target_regions']=tumour_analysis['experiment']
-        if 'capture_target_regions' in tumour_analysis['experiment']:
-            payload['experiment']['capture_target_regions']=tumour_analysis['experiment']
-        if 'target_capture_kit' in tumour_analysis['experiment']:
-            payload['experiment']['target_capture_kit']=tumour_analysis['experiment']
+        src = tumour_analysis
     else:
-        if 'primary_target_regions' in normal_analysis['experiment']:
-            payload['experiment']['primary_target_regions']=normal_analysis['experiment']
-        if 'capture_target_regions' in tumour_analysis['experiment']:
-            payload['experiment']['capture_target_regions']=normal_analysis['experiment']
-        if 'target_capture_kit' in tumour_analysis['experiment']:
-            payload['experiment']['target_capture_kit']=normal_analysis['experiment']
+        src = normal_analysis
+    for k in ('primary_target_regions', 'capture_target_regions', 'target_capture_kit'):
+        if k in src['experiment']:
+            payload['experiment'][k] = src['experiment'][k]
 
     analysis_type = 'variant_calling'
     date_str = date.today().strftime("%Y%m%d")
