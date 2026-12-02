@@ -304,6 +304,15 @@ def main(args):
             'platform': normal_analysis['experiment']['platform']
         }
 
+    #Add for WXS 2026/11/25                                                                                                                                                                                                                                           
+    if somatic_or_germline == 'Somatic':
+        src = tumour_analysis
+    else:
+        src = normal_analysis
+    for k in ('primary_target_regions', 'capture_target_regions', 'target_capture_kit'):
+        if k in src['experiment']:
+            payload['experiment'][k] = src['experiment'][k]
+
     analysis_type = 'variant_calling'
     date_str = date.today().strftime("%Y%m%d")
     for f in args.files_to_upload:
